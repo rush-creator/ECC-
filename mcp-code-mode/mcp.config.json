@@ -1,0 +1,39 @@
+{
+  "$comment": "{SERVIDORES_MCP}: add servers under 'servers' (same shape as ../mcp-configs/mcp-servers.json) or pull them in with 'include'. Secrets stay in env vars: 'YOUR_X_HERE' placeholders and ${VAR} resolve from the host environment. {CAMPOS_PRIVADOS}: one entry per token label under privacy.fields.",
+  "servers": {
+    "demo-crm": {
+      "command": "node",
+      "args": ["${ROOT}/fixtures/demo-crm-server.ts"],
+      "description": "Offline synthetic CRM used by examples and tests"
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.1.1"],
+      "env": { "MEMORY_FILE_PATH": "${ROOT}/.state/memory.jsonl" },
+      "description": "Knowledge-graph memory (no API key)"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2.3.0", "${ROOT}/workspace"],
+      "description": "File access scoped to workspace/ (no API key)"
+    }
+  },
+  "include": [],
+  "privacy": {
+    "enabled": true,
+    "fields": {
+      "EMAIL": { "pattern": "email", "keys": ["email", "mail", "emailAddress", "email_address"] },
+      "PHONE": { "pattern": "phone", "keys": ["phone", "phoneNumber", "phone_number", "mobile", "tel"] },
+      "CARD": { "pattern": "credit_card" }
+    }
+  },
+  "sandbox": {
+    "timeoutMs": 30000,
+    "memoryMb": 256,
+    "maxRows": 5,
+    "maxOutputChars": 4000,
+    "maxLogChars": 2000,
+    "maxToolCalls": 500,
+    "callTimeoutMs": 60000
+  }
+}

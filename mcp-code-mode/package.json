@@ -1,0 +1,26 @@
+{
+  "name": "@ecc/mcp-code-mode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code mode for MCP: typed per-tool wrappers, on-demand tool discovery, sandboxed execution with output filtering and PII tokenization.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "imports": {
+    "#runtime/*": "./runtime/*",
+    "#servers/*": "./servers/*",
+    "#skills/*": "./skills/*"
+  },
+  "scripts": {
+    "generate": "node bin/generate.ts",
+    "run": "node bin/run.ts",
+    "search": "node bin/search-tools.ts",
+    "save-skill": "node bin/save-skill.ts",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0"
+  }
+}

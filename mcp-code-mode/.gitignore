@@ -1,0 +1,8 @@
+node_modules/
+# Token vault (real PII values) and server state: never commit.
+.state/
+# Scratch runs written by `bin/run.ts --code` / stdin.
+workspace/.runs/
+workspace/*
+!workspace/.gitkeep
+!workspace/examples/
