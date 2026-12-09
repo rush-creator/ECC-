@@ -3705,7 +3705,11 @@ async function runTests() {
           {
             HOME: homeDir,
             USERPROFILE: homeDir,
-            CLAUDE_PROJECT_DIR: projectDir
+            CLAUDE_PROJECT_DIR: projectDir,
+            // Pin the entrypoint: observe.sh only records CLI sessions, and an
+            // ambient value (e.g. when the suite runs inside a non-CLI session)
+            // would otherwise make it skip silently.
+            CLAUDE_CODE_ENTRYPOINT: 'cli'
           },
           projectDir
         );

@@ -337,6 +337,7 @@ function runHermeticPythonPrePush({
   pytestCmd = null,
   overrideStub = false,
   pathPytestVersionLine = null,
+  runChecks = true,
 } = {}) {
   const tempDir = createTempDir('codex-pre-push-py-');
   const projectDir = path.join(tempDir, 'project');
@@ -404,6 +405,9 @@ function runHermeticPythonPrePush({
       ? process.env.PATH
       : `${toBashPath(pathBin)}${path.delimiter}${process.env.PATH}`,
     HOME: process.env.HOME ?? '',
+    // Go/Python test execution is opt-in (it runs repository-controlled code), so
+    // the cases below that exercise the pytest resolver must opt in explicitly.
+    ECC_PREPUSH_RUN_CHECKS: runChecks ? '1' : '0',
     ECC_SKIP_GIT_HOOKS: '0',
     ECC_SKIP_PREPUSH: '0',
     MSYS_NO_PATHCONV: '1',
@@ -433,6 +437,17 @@ if (
       `${python}|-I -c import pytest`,
       `${python}|-m pytest -q`,
     ], JSON.stringify({ calls, python, stdout: result.stdout, stderr: result.stderr }, null, 2));
+  })
+)
+  passed++;
+else failed++;
+
+if (
+  test('pre-push does not run pytest unless ECC_PREPUSH_RUN_CHECKS=1', () => {
+    const { result, calls } = runHermeticPythonPrePush({ venvName: '.venv', runChecks: false });
+    assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
+    assert.deepStrictEqual(calls, [], JSON.stringify(calls));
+    assert.match(result.stdout, /ECC_PREPUSH_RUN_CHECKS!=1; skipping test execution/);
   })
 )
   passed++;
